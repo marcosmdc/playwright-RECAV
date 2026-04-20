@@ -1,0 +1,48 @@
+name: Playwright Tests
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ['**']
+  pull_request:
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    env:
+      PLAYWRIGHT_BASE_URL: ${{ vars.PLAYWRIGHT_BASE_URL || 'http://localhost:8000' }}
+      E2E_EMAIL: ${{ secrets.E2E_EMAIL }}
+      E2E_PASSWORD: ${{ secrets.E2E_PASSWORD }}
+      E2E_MODULE_PATH: ${{ vars.E2E_MODULE_PATH }}
+      E2E_CREATE_BUTTON: ${{ vars.E2E_CREATE_BUTTON }}
+      E2E_NAME_INPUT: ${{ vars.E2E_NAME_INPUT }}
+      E2E_SAVE_BUTTON: ${{ vars.E2E_SAVE_BUTTON }}
+      E2E_EDIT_BUTTON: ${{ vars.E2E_EDIT_BUTTON }}
+      E2E_DELETE_BUTTON: ${{ vars.E2E_DELETE_BUTTON }}
+      E2E_CONFIRM_DELETE_BUTTON: ${{ vars.E2E_CONFIRM_DELETE_BUTTON }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium
+
+      - name: Run E2E tests
+        run: npm run test:ci
+
+      - name: Upload Playwright report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 7
