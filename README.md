@@ -35,6 +35,30 @@ Comandos utiles:
 
 Cuando `calendar:open` guarda una videoconferencia correctamente, se registra una linea JSON en `logs/videoconferencias.log` con usuario y datos del evento.
 
+## Ejemplos de ejecucion
+
+Ejecutar 20 altas de calendario seguidas:
+
+```bash
+npm run calendar:many -- 20
+```
+
+Comentarios de salida esperada:
+
+- `[Run 1/20] Ejecutando calendar-create-open...` indica numero de corrida actual.
+- `Sesion iniciada con: ...` muestra el usuario elegido (random desde `E2E_USERS` si existe).
+- `Fecha seleccionada: YYYY-MM-DD` confirma la fecha random usada para esa corrida.
+- `Toast de guardado detectado correctamente.` confirma guardado exitoso.
+- `Registro agregado en logs/videoconferencias.log` confirma escritura de log de exito.
+- `Fallo en flujo calendario: ...` + `Fallo registrado en logs/videoconferencias.log` indica error, pero con trazabilidad.
+- `Finalizado. Exitos: X | Fallos: Y | Total: N` resume el resultado total de la ejecucion.
+
+Ejecutar 5 corridas con salida mas corta:
+
+```bash
+npm run calendar:many -- 5
+```
+
 ## Credenciales reales (opcional)
 
 El proyecto incluye una prueba de login real que se ejecuta solo si defines estas variables de entorno:

@@ -513,6 +513,7 @@ async function login(page, baseURL) {
       ...(eventData || {})
     });
     console.log('Fallo registrado en logs/videoconferencias.log');
+    process.exitCode = 1;
     if (keepOpen) {
       console.log('Dejo el navegador abierto para inspeccion manual.');
       await page.pause();
